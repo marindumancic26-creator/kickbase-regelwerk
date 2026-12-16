@@ -37,9 +37,15 @@ npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-first-run"
 
 [GitHub Actions](https://github.com/marindumancic26-creator/kickbase-regelwerk/actions/runs/49908033740) veröffentlichte die freigegebene Lesefassung 1.0 unter [GitHub Pages](https://marindumancic26-creator.github.io/kickbase-regelwerk/). HTTPS ist erzwungen. Startseite und absolutes Open-Graph-Bild lieferten HTTP 200. Der Chromium-Test bestand mit der öffentlichen URL in allen zehn Größen einschließlich Direktaufruf von Gebot VIII. Der Editor ist in dieser Ausgabe deaktiviert.
 
+## Supabase im Livebetrieb
+
+Der [Produktionsbuild](https://github.com/marindumancic26-creator/kickbase-regelwerk/actions/runs/49911728199) verwendet Supabase. Gastabruf mit Publishable Key ergab 15 Gebote und die korrekten Startbeträge. Der Zugriff auf die Arbeitsfassung ergab HTTP 401. Die öffentliche Registrierung ist abgeschaltet. Das Dashboard und die API bestätigen die Einstellungen. Der Zugang im Footer öffnete die Anmeldemaske.
+
+Die produktive PostgreSQL-Instanz bestand einen Transaktionstest mit nachgebildeten Rollen-Claims. Ein gewöhnliches Konto konnte den Arbeitsstand weder lesen noch speichern. Ein Ratsmitglied konnte Entwurf und Veröffentlichung speichern. Nach Rollback lagen weiterhin nur Revision 1 und Version 1.0 vor. Die Einladung wurde von Supabase angenommen. Passwortvergabe und anschließende Anmeldung mit dem persönlichen Konto stehen zur Prüfung durch den Empfänger aus.
+
 ## Noch offen
 
-Supabase mit individuellen Konten, Passwort-Reset per SMTP, Token-Erneuerung, RLS über den gehosteten API-Zugang, parallele Admins und Projektpause. Die echte WhatsApp-Vorschau, physische Geräte mit iOS Safari, Android Chrome und WhatsApp sowie Energiesparmodus, Touch-Bedienung, echte Zwischenablage und Bildraten sind noch zu prüfen. WebKit im Test ist kein iPhone.
+Passwort-Reset per SMTP, Token-Erneuerung, parallele Admins und Projektpause. Die echte WhatsApp-Vorschau, physische Geräte mit iOS Safari, Android Chrome und WhatsApp sowie Energiesparmodus, Touch-Bedienung, echte Zwischenablage und Bildraten sind noch zu prüfen. WebKit im Test ist kein iPhone.
 
 ## Offene Regelfrage
 

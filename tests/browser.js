@@ -11,6 +11,7 @@ for (const engine of process.argv.includes("--all")
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(4500);
+    if (base.startsWith("https://")) page.setDefaultNavigationTimeout(30000);
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     page.on("console", (msg) => {

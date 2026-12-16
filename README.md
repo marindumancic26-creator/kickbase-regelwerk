@@ -2,7 +2,7 @@
 
 [Öffentliche Lesefassung 1.0](https://marindumancic26-creator.github.io/kickbase-regelwerk/) · [Gebot VIII](https://marindumancic26-creator.github.io/kickbase-regelwerk/#gebot-8)
 
-Die Erstfassung wurde über den manuellen Workflow mit `first_edition` veröffentlicht. Sie verwendet die freigegebenen Startdaten und bietet keinen Editor. Zur Umstellung auf den Online-Editor zuerst Supabase nach SETUP.md einrichten, die Repository-Variablen setzen und den Workflow ohne `first_edition` starten. Die URL bleibt gleich.
+Die öffentliche Seite lädt veröffentlichte Daten aus Supabase. Der Zugang für eingeladene Administratoren befindet sich unter „Der Hohe Rat“ im Footer. Die statische Erstfassung wurde abgelöst. Die Anleitung in SETUP.md dient einer Neueinrichtung.
 
 Öffentlich lesbares Regelwerk für die Saison 2026/27. Enthalten sind die 15 Gebote mit fünf Tafeln, das Gericht, Preisgelder und die Chronik. Die Seite führt keine Zahlungen aus und hat keinen Zugriff auf Kickbase.
 
