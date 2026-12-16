@@ -1,0 +1,122 @@
+dialog {
+  width: min(700px, 97vw);
+  max-width: 100%;
+  max-height: 94dvh;
+  background: #191919;
+  color: #eee5d3;
+  border: 1px solid var(--gold);
+  padding: 0 16px;
+  text-align: left;
+  font: 16px/1.45 system-ui;
+}
+dialog::backdrop {
+  background: #070708db;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog label {
+  display: block;
+  margin: 12px 0;
+}
+dialog input:not([type="checkbox"]),
+dialog textarea,
+dialog select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  color: white;
+}
+dialog input[type="checkbox"] {
+  width: 22px;
+  vertical-align: middle;
+}
+dialog button {
+  margin: 3px 0;
+  padding: 8px 10px;
+}
+dialog h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.bar,
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  background: #191919;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bottom {
+  bottom: 0;
+  top: auto;
+  border-top: 1px solid var(--line);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.bottom button {
+  flex: 1;
+}
+.tabs button {
+  flex: 1 0 29%;
+  font-size: 15px;
+  padding: 6px 2px;
+}
+dialog [aria-pressed="true"],
+.bottom button:last-child {
+  background: var(--gold);
+  color: #181818;
+}
+#message:not(:empty) {
+  position: sticky;
+  top: 65px;
+  z-index: 2;
+  background: #503625;
+  padding: 10px;
+  color: white;
+}
+#sample,
+#moneyPreview,
+dialog .tablet {
+  font:
+    18px/1.5 "Source Serif 4",
+    serif;
+  text-align: center;
+}
+dialog .tablet {
+  max-width: 510px;
+  margin: 20px auto;
+  width: 100% !important;
+}
+dialog .share {
+  display: none;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pair label {
+  min-width: 0;
+}
+#editor {
+  margin: 18px 0;
+}
+@media (max-width: 400px) {
+  dialog {
+    padding: 0 9px;
+  }
+  .bottom button {
+    font-size: 14px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}

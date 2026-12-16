@@ -1,0 +1,25 @@
+{
+  "name": "kickbase-regelwerk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "node scripts/seed.js && vite build",
+    "test": "node --test tests/*.test.js",
+    "browser": "node tests/browser.js"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cinzel-decorative": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,23 @@
+# Gestaltung
+
+Das Liga-Emblem sitzt vor dem Lichtdurchbruch über einem antiken Tempel. Jeder Bogen besteht aus drei Teilen mit identischer Breite. Der mittlere Streifen enthält die seitlichen Reliefs und eine gespiegelte zweite Hälfte für den Übergang. Die Textlänge bestimmt die Anzahl der Wiederholungen. Titel und Gebote sind HTML.
+
+Der schmale Bildschirm nutzt einen Hochformatausschnitt mit Schwerpunkt auf den Wolken. Die Navigation sitzt dort unten. Auf breiten Bildschirmen stehen zwei Tafeln nebeneinander. Die Finanzansicht setzt den goldenen Pokal höher als die beiden anderen. Das Gericht übernimmt die Straftexte direkt aus den Geboten.
+
+Lokale Schriften sind Cinzel Decorative, Cinzel und Source Serif 4. Lizenzen liegen in public/licenses. Bewegung wird bei reduzierter Bewegung, gemeldetem Datensparmodus, wenigen CPU-Kernen oder niedriger gemessener Bildrate eingeschränkt. Eine geräteübergreifende Erkennung des Energiesparmodus steht nicht zur Verfügung.
+
+## Bildproduktion
+
+Das integrierte ImageGen-Werkzeug erstellte drei Motive. Die optimierten Dateien liegen in public/art. Das Skript `node scripts/art.js TAFEL.png SYMBOLE.png HIMMEL.png` erzeugt daraus die Ausschnitte, Symbole, den Hochformat-Himmel und das WhatsApp-Bild. Die Koordinaten gelten für die ursprünglichen PNGs. Bei Neugenerierung Zuschnitte und Transparenz prüfen. Der reguläre Build braucht keine Originaldateien.
+
+### Tempellandschaft
+
+Create a wide landscape 16:9 full bleed ultra-realistic cinematic matte painting, environment background for an expensive Greek mythology game. View from the sanctuary of Mount Olympus high above storm clouds. Symmetrical stage framing, monumental dark weathered fluted Corinthian marble pillars and broken lintels tightly cropped by far left and right edges, gold highlights. Brilliant warm sunlight breaks through heavy rolling blue-black storm clouds at top center, narrow shafts of honey golden god rays down through dark mist, majestic luminous billowing cloudbanks at sides. Small distant classical Greek temples perched on rocky crags in left and right midground at half height. Bottom third deep shadow stone terrace stairs. Central 55 percent is quiet dark blue charcoal smoky negative space behind future gold type, no bright white sky there. Rich chiaroscuro, black shadows, high contrast, atmospheric perspective, photoreal, exquisite architectural detail, restrained amber and charcoal slate palette. No people, no words, no logos, no text, no UI, no tablets.
+
+### Tafel und goldene Ornamente
+
+Square transparent PNG game asset. ONE huge blank Moses law tablet. Strictly frontal orthographic view. Entire shape visible, fills square nearly to edges, straight parallel vertical sides, flat bottom with slightly chipped corners and a single smooth low round Roman arch on top rising 24% of height. Very dark anthracite graphite basalt rock, fine rough natural weathered surface, textured with subtle tiny pits. Outer thick chipped 3D stone bevel broken at intervals, bright warm directional gold rim light from upper left. Fine double inlaid antique gold trim follows arch and both sides and bottom. Intricately engraved classical Greek gold acanthus filigree on the top arch centered with a small diamond ornament, floral corner ornaments at bottom. Refined antique gilded detailing confined to outermost edges. Center 84% fully blank flat dark stone field with even illumination for future text. Sparse thin cracks at outer edges. Hyperreal AAA photogrammetry. No symbols in middle, no writing, no numbers, no letters, no stand or ground. Transparent background.
+
+### Emblem, Siegel, Pokale und weitere Freisteller
+
+Transparent square PNG sprite sheet, precisely aligned uniform 3x3 grid of nine separated isolated objects with transparent padding, each centered in its equal square, no overlaps. Ultra realistic museum-quality 3D antique gold reliefs for a Greek mythology football game, polished highlights and dark engraved recesses, front view. FIRST ROW: left an iconic GOLDEN SOCCER BALL with black pentagons wearing a majestic gold royal crown framed by a gold laurel wreath, center a symmetrical ornate antique gold scales of justice, right round golden wax seal stamped with a classical temple. SECOND ROW: three identical magnificent engraved ancient two handled trophy cups on obsidian plinths, left GOLD, center SILVER, right BRONZE. THIRD ROW: left a pile of gold roman coins, center an open gold laurel wreath with empty middle, right a gold engraving of two arched Moses tablets with no lettering. Absolutely NO letters, NO words, NO numerals, no grid lines, no background. Consistent object sizes and margins.
