@@ -36,6 +36,14 @@ try {
       if (route.request().url().includes("/editions"))
         return route.fulfill({ json: payload });
       const path = new URL(route.request().url()).pathname;
+      if (allowed && path.endsWith("/user"))
+        return route.fulfill({
+          json: {
+            id: randomUUID(),
+            aud: "authenticated",
+            role: "authenticated",
+          },
+        });
       if (allowed && path.endsWith("/token"))
         return route.fulfill({
           json: {
@@ -117,6 +125,22 @@ try {
   assert.match(await other.innerText("#chroniken"), /Testpublikation/);
   await page.click("#council");
   await page.waitForSelector("#login");
+  const invite = await session();
+  await invite.goto("about:blank");
+  await invite.goto(
+    base +
+      "#access_token=" +
+      token +
+      "&refresh_token=" +
+      randomUUID() +
+      "&expires_in=3600&token_type=bearer&type=invite",
+  );
+  await invite.waitForSelector('input[autocomplete="new-password"]');
+  assert.ok(!invite.url().includes("access_token"));
+  await invite.fill("[type=password]", randomUUID());
+  await invite.click("#login button");
+  await invite.waitForSelector("#editor");
+  console.log("Einladung und Passwortvergabe mit Testantworten OK");
   console.log(
     "Login, Freigabe, unabhängiger Gastzugriff und Logout gegen Testantworten OK",
   );

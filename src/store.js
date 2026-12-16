@@ -8,6 +8,12 @@ const cache = "public-v1-" + url,
   local = "liga-demo-v1";
 let client,
   recover = false;
+// Supabase dashboard invitations return a session fragment. Resets requested
+// in this application still use PKCE.
+const callback = new URLSearchParams(location.hash.slice(1));
+const invited =
+  callback.has("access_token") &&
+  ["invite", "recovery"].includes(callback.get("type"));
 export async function db() {
   if (
     !url?.match(/^https:\/\/[a-z0-9-]+\.supabase\.co$/) ||
@@ -17,14 +23,26 @@ export async function db() {
   return (client ??= (await import("@supabase/supabase-js")).createClient(
     url,
     key,
-    { auth: { storage: sessionStorage, flowType: "pkce" } },
+    {
+      auth: {
+        storage: sessionStorage,
+        flowType: invited ? "implicit" : "pkce",
+      },
+    },
   ));
 }
 export async function authReady(open) {
   if (demo || firstEdition) return;
   try {
-    (await db()).auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") {
+    let handled = false;
+    (await db()).auth.onAuthStateChange((event, session) => {
+      if (
+        !handled &&
+        session &&
+        (event === "PASSWORD_RECOVERY" ||
+          (invited && ["SIGNED_IN", "INITIAL_SESSION"].includes(event)))
+      ) {
+        handled = true;
         recover = true;
         setTimeout(open, 0);
       }
@@ -49,8 +67,11 @@ function checked(rows) {
 export async function read() {
   if (firstEdition)
     return {
-      rows: checked([{ data: initial, note: firstNote, created_at: firstEdition }]),
-      status: "Veröffentlichte Lesefassung · Version " + initial.settings.version,
+      rows: checked([
+        { data: initial, note: firstNote, created_at: firstEdition },
+      ]),
+      status:
+        "Veröffentlichte Lesefassung · Version " + initial.settings.version,
     };
   if (demo)
     return {
