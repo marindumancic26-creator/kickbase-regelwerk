@@ -3,7 +3,7 @@ import "@fontsource/cinzel/latin-600.css";
 import "@fontsource/source-serif-4/latin-400.css";
 import "./style.css";
 import { page, boards, nav } from "./view.js";
-import { read, authReady } from "./store.js";
+import { read, authReady, firstEdition } from "./store.js";
 const $ = (s) => document.querySelector(s);
 let timer;
 export function toast(msg) {
@@ -169,7 +169,8 @@ async function refresh() {
       jump();
     }
   };
-  $("#council").onclick = admin;
+  if (firstEdition) $("#council").remove();
+  else $("#council").onclick = admin;
   function update() {
     let current =
       nav

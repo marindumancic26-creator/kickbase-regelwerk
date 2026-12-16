@@ -2,7 +2,8 @@ import { initial, firstNote } from "./initial.js";
 import { validate, visible, equal } from "./model.js";
 const url = import.meta.env.VITE_SUPABASE_URL,
   key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-export const demo = !url && !key;
+export const firstEdition = import.meta.env.VITE_FIRST_EDITION_AT;
+export const demo = !url && !key && !firstEdition;
 const cache = "public-v1-" + url,
   local = "liga-demo-v1";
 let client,
@@ -20,7 +21,7 @@ export async function db() {
   ));
 }
 export async function authReady(open) {
-  if (demo) return;
+  if (demo || firstEdition) return;
   try {
     (await db()).auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
@@ -46,6 +47,11 @@ function checked(rows) {
   return rows;
 }
 export async function read() {
+  if (firstEdition)
+    return {
+      rows: checked([{ data: initial, note: firstNote, created_at: firstEdition }]),
+      status: "Veröffentlichte Lesefassung · Version " + initial.settings.version,
+    };
   if (demo)
     return {
       rows: checked(localRead().rows),

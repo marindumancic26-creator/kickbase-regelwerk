@@ -1,6 +1,11 @@
 name: Regelwerk auf GitHub Pages
 on:
   workflow_dispatch:
+    inputs:
+      first_edition:
+        description: Freigegebene Erstfassung ohne Adminbereich bereitstellen
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -10,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && (vars.PAGES_ENABLED == 'true' || (inputs.first_edition && vars.PAGES_ENABLED != 'true' && vars.VITE_SUPABASE_URL == ''))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -20,12 +25,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - if: inputs.first_edition && vars.PAGES_ENABLED != 'true'
+        run: echo "VITE_FIRST_EDITION_AT=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
       - run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/kickbase-regelwerk/
-          REQUIRE_LIVE: 'true'
+          REQUIRE_LIVE: ${{ env.VITE_FIRST_EDITION_AT && 'false' || 'true' }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
