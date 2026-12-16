@@ -1,5 +1,11 @@
 # Der Hohe Rat
 
+## Anmeldung mit persönlichem Code
+
+Das Siegel im Footer öffnen, den vollständigen Code einfügen und „Regelwerk bearbeiten“ wählen. Groß- und Kleinschreibung, Bindestriche und Leerzeichen spielen keine Rolle. Derselbe Code funktioniert nach dem Abmelden wieder. Wer den Code kennt, hat Bearbeitungsrechte. Den Code nicht weitergeben und bei Verlust sperren lassen. Auf fremden Geräten abmelden.
+
+Für den bisherigen Zugang „Mit E-Mail anmelden“ wählen. Nur bei diesem Zugang funktioniert die Passwort-Wiederherstellung.
+
 Im Footer das Siegel öffnen. Die lokale Variante zeigt ausdrücklich den Demo-Hinweis. Im Livebetrieb mit dem persönlichen Konto anmelden. Auf gemeinsam genutzten Geräten abmelden und den Tab schließen.
 
 ## Bearbeiten

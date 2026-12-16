@@ -11,6 +11,7 @@ import {
   euro,
 } from "./model.js";
 import { rule, finances, boards } from "./view.js";
+import { credentials } from "./access.js";
 import "./admin.css";
 const el = document.querySelector("#admin"),
   $ = (s) => el.querySelector(s);
@@ -58,7 +59,7 @@ export async function start(reload, toast) {
     if (!demo) {
       let api = await db();
       if (recovery()) return login(true);
-      if (!(await api.auth.getSession()).data.session) return login(false);
+      if (!(await api.auth.getSession()).data.session) return codeLogin();
     }
     state = await workspace();
     draw();
@@ -67,10 +68,65 @@ export async function start(reload, toast) {
     error(err.message);
   }
 }
+function codeLogin() {
+  shell(`<form id="code-login">
+    <label>Persönlicher Zugangscode
+      <input id="access-code" type="password" autocomplete="current-password"
+       placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" spellcheck="false" maxlength="64" required>
+    </label>
+    <button type="submit">Regelwerk bearbeiten</button>
+    ${button("email-login", "Mit E-Mail anmelden")}
+  </form>`);
+  $("#code-login").onsubmit = async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const form = ev.target,
+      input = $("#access-code");
+    const submit = form.querySelector("[type=submit]");
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = "Code wird geprüft …";
+    error("");
+    try {
+      const authData = await credentials(input.value);
+      const { error: fail } = await (
+        await db()
+      ).auth.signInWithPassword(authData);
+      if (fail) {
+        input.value = "";
+        error(
+          fail.status === 429
+            ? "Zu viele Versuche. Bitte später erneut versuchen."
+            : fail.status === 400
+              ? "Code ungültig. Bitte prüfe deine E-Mail."
+              : "Anmeldung nicht möglich. Bitte Verbindung prüfen.",
+        );
+        return;
+      }
+      input.value = "";
+      await start(refresh, notify);
+    } catch (err) {
+      error(
+        err.message.startsWith("Bitte den")
+          ? err.message
+          : "Anmeldung nicht möglich. Bitte erneut versuchen.",
+      );
+    } finally {
+      busy = false;
+      submit.disabled = false;
+      submit.textContent = "Regelwerk bearbeiten";
+    }
+  };
+}
 function login(reset) {
   shell(
     `<form id="login">${reset ? "Neues Passwort festlegen" : '<label>E-Mail<input type="email" required autocomplete="username"></label>'}<label>Passwort<input type="password" required autocomplete="${reset ? "new-password" : "current-password"}"></label><button>${reset ? "Passwort speichern" : "Anmelden"}</button> ${reset ? "" : button("reset", "Passwort zurücksetzen")} ${button("logout", "Abmelden")}</form>`,
   );
+  if (!reset)
+    $("#login").insertAdjacentHTML(
+      "beforeend",
+      button("code-login", "Mit Code anmelden"),
+    );
   $("#login").onsubmit = async (ev) => {
     ev.preventDefault();
     try {
@@ -240,6 +296,8 @@ el.onclick = async (ev) => {
   let action = btn.dataset.do,
     i = Number(btn.dataset.i);
   try {
+    if (action === "email-login") return login(false);
+    if (action === "code-login") return codeLogin();
     if (action === "close") {
       if (leave()) {
         dirty = false;

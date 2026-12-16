@@ -12,6 +12,32 @@ dialog {
 dialog::backdrop {
   background: #070708db;
 }
+#code-login {
+  padding: 8px 0 20px;
+}
+#code-login input {
+  margin-top: 10px;
+  min-height: 52px;
+}
+#code-login input::placeholder {
+  font-size: 14px;
+}
+#code-login button {
+  width: 100%;
+}
+#code-login button[type="submit"] {
+  background: var(--gold);
+  color: #181818;
+  font-weight: 650;
+  min-height: 50px;
+}
+#code-login button[data-do] {
+  background: transparent;
+  border: 0;
+}
+dialog:has(#code-login) {
+  max-width: min(96vw, 430px);
+}
 body:has(dialog[open]) {
   overflow: hidden;
 }

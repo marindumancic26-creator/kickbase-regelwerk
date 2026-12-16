@@ -1,5 +1,11 @@
 # Einrichtung
 
+## Persönliche Codes verwalten
+
+Jeder Code gehört zu einem separaten Supabase-Auth-Konto. Die technische Adresse beginnt mit `rat-` und endet auf `@login.invalid`. Sie ist kein Postfach. Der Browser leitet diese Kennung aus dem zufälligen Code ab. Supabase Auth prüft das zugehörige Passwort und begrenzt Anmeldeversuche. Die Berechtigung prüft PostgreSQL separat über die Benutzer-UUID.
+
+Zum Sperren die zugehörige UUID prüfen und die Rolle wie unten beschrieben entfernen. Das sperrt auch für bestehende Sitzungen den Datenbankzugriff auf den Editor. Bei Ersatz einen neuen Code mit `newAccessCode()` aus `src/access.js` privat erzeugen, die von `credentials(code)` gelieferten Werte über die Admin-API als bestätigtes technisches Konto anlegen und dessen neue UUID freigeben. Den Code nur persönlich übermitteln. Keine Codes in Git, Anwendungslogs oder öffentliche URLs schreiben.
+
 ## Supabase
 
 1. Ein eigenes Supabase-Projekt anlegen. Das Datenbankpasswort im Passwortmanager verwahren. Für Tests ein getrenntes Projekt wählen.
