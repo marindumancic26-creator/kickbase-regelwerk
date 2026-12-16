@@ -10,7 +10,7 @@
 - `node tests/service.js` verwendet einen getrennten Produktionsbuild und fängt Supabase-Aufrufe im Browser ab. Login-Ablehnung, Login-Erfolg, Freigabe, Anzeige der Änderung in einer zweiten Sitzung, Logout, Ausfall mit Cache, Ausfall ohne Cache und Wiederverbindung bestanden. Das prüft die Clientintegration mit simulierten Antworten.
 - Lighthouse im lokalen mobilen Labortest am Build. Vor Optimierung 89 Performance, 100 Accessibility, 753.006 Byte. Nach kleineren Texturen und Preload 97 Performance, 100 Accessibility, 379.836 Byte. Einzelmessungen vor der abschließenden Bewegungsanpassung, keine Zusage für reale Geräte. Der Bericht liegt lokal unter `reports/audit.json`.
 - Screenshots in `reports/` visuell geprüft. Korrekturen betrafen den Umbruch von VIII, Kontrast der Ziffern und die mobilen Editor-Reiter. Die PNG-Dateien und Testberichte werden nicht veröffentlicht.
-- Lokaler Scan der vorgesehenen Textdateien auf Schlüssel, private Pfade und E-Mail-Adressen. Nur die synthetische Testadresse unter example.org wurde gefunden. Git hat keinen Remote und keinen Commit. Pages wurde nicht aktiviert.
+- Lokaler Scan der vorgesehenen Textdateien auf Schlüssel, private Pfade und E-Mail-Adressen. Nur die synthetische Testadresse unter example.org wurde gefunden.
 
 - Ein zusätzlicher Chromium-Durchlauf hat eine JSON-Sicherung heruntergeladen, eine Testsaison veröffentlicht, den Export wieder importiert und ein einzelnes Gebot aus der Chronik wiederhergestellt. Alle Prüfungen bestanden.
 
@@ -33,9 +33,13 @@ node tests/service.js
 npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-first-run" --only-categories=performance,accessibility --output=json --output-path=reports/audit.json
 ```
 
-## Vor Livebetrieb offen
+## Öffentliche Erstfassung
 
-Echtes Supabase-Testprojekt mit individuellen Konten, Passwort-Reset per SMTP, Token-Erneuerung, RLS über den gehosteten API-Zugang, parallele Admins und Projektpause. GitHub Actions, HTTPS, öffentliche Meta-Tags und echte WhatsApp-Vorschau erst nach Freigabe. Physische Geräte mit iOS Safari, Android Chrome und WhatsApp sowie Energiesparmodus, Touch-Bedienung, echte Zwischenablage und Bildraten sind noch zu prüfen. WebKit im Test ist kein iPhone.
+[GitHub Actions](https://github.com/marindumancic26-creator/kickbase-regelwerk/actions/runs/49908033740) veröffentlichte die freigegebene Lesefassung 1.0 unter [GitHub Pages](https://marindumancic26-creator.github.io/kickbase-regelwerk/). HTTPS ist erzwungen. Startseite und absolutes Open-Graph-Bild lieferten HTTP 200. Der Chromium-Test bestand mit der öffentlichen URL in allen zehn Größen einschließlich Direktaufruf von Gebot VIII. Der Editor ist in dieser Ausgabe deaktiviert.
+
+## Noch offen
+
+Supabase mit individuellen Konten, Passwort-Reset per SMTP, Token-Erneuerung, RLS über den gehosteten API-Zugang, parallele Admins und Projektpause. Die echte WhatsApp-Vorschau, physische Geräte mit iOS Safari, Android Chrome und WhatsApp sowie Energiesparmodus, Touch-Bedienung, echte Zwischenablage und Bildraten sind noch zu prüfen. WebKit im Test ist kein iPhone.
 
 ## Offene Regelfrage
 
